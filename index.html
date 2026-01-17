@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="个人名片网站" />
+  <title>Terrance Wei · 个人名片</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b33cc;
+      --text:#eaf0ff;
+      --muted:#a9b7da;
+      --line:#243455;
+      --btn:#eaf0ff;
+      --btnText:#0b1220;
+      --chip:#122347;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC","Noto Sans SC", "Helvetica Neue", Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, #1a2b5a 0%, transparent 55%),
+        radial-gradient(900px 600px at 85% 20%, #2b5a7a 0%, transparent 55%),
+        radial-gradient(900px 700px at 60% 95%, #3a2b7a 0%, transparent 60%),
+        var(--bg);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{
+      width:min(960px, 100%);
+      display:grid;
+      gap:18px;
+      grid-template-columns: 1.1fr .9fr;
+    }
+    @media (max-width: 860px){
+      .wrap{grid-template-columns: 1fr}
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      padding:22px;
+    }
+    .top{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .avatar{
+      width:76px;height:76px;border-radius:18px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.02));
+      display:grid; place-items:center;
+      font-weight:700; letter-spacing:.5px;
+    }
+    .name{font-size:26px; font-weight:800; line-height:1.1; margin:0}
+    .title{margin:6px 0 0; color:var(--muted); font-size:14px}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+    .chip{
+      background:var(--chip);
+      border:1px solid var(--line);
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+    }
+    .bio{margin:14px 0 0; color:var(--text); opacity:.92; line-height:1.65}
+    .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+    .btn{
+      appearance:none; border:1px solid var(--line);
+      background:transparent; color:var(--text);
+      padding:10px 12px; border-radius:14px;
+      cursor:pointer; text-decoration:none;
+      display:inline-flex; gap:8px; align-items:center;
+      transition:.15s transform ease, .15s opacity ease;
+    }
+    .btn:hover{transform: translateY(-1px); opacity:.95}
+    .btn.primary{
+      background:var(--btn);
+      color:var(--btnText);
+      border-color:transparent;
+      font-weight:700;
+    }
+    .grid{
+      display:grid; gap:12px;
+      grid-template-columns:1fr;
+    }
+    .item{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background: rgba(10,16,32,.35);
+    }
+    .label{color:var(--muted); font-size:12px; margin:0}
+    .value{margin:6px 0 0; font-size:15px; line-height:1.5}
+    .footer{
+      margin-top:14px; color:var(--muted); font-size:12px;
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .copy{
+      border:none; background:transparent; color:var(--muted);
+      cursor:pointer; padding:0; text-decoration:underline;
+    }
+    .small{
+      font-size:12px; color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- 左：名片主区 -->
+    <section class="card">
+      <div class="top">
+        <div class="avatar" aria-label="头像占位">TW</div>
+        <div>
+          <h1 class="name">Terrance Wei</h1>
+          <p class="title">Marketing Management · University of Toronto（可改成你的头衔）</p>
+          <div class="chips">
+            <span class="chip">Toronto</span>
+            <span class="chip">Marketing</span>
+            <span class="chip">Sales</span>
+            <span class="chip">中文/English</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="bio">
+        这里写一句你想让别人记住你的话：比如“我做增长/品牌/活动运营，擅长把复杂信息讲清楚并推动落地”。<br/>
+        （这段越短越好，1–3 句就够。）
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="mailto:yourname@email.com">✉️ 邮箱联系</a>
+        <a class="btn" href="https://www.linkedin.com/in/yourid" target="_blank" rel="noreferrer">in LinkedIn</a>
+        <a class="btn" href="https://instagram.com/yourid" target="_blank" rel="noreferrer">📷 Instagram</a>
+        <button class="btn" id="copyBtn" type="button">📌 复制微信号</button>
+      </div>
+
+      <div class="footer">
+        <span>© <span id="year"></span> Terrance Wei</span>
+        <span class="small">一页式名片站 · 可直接部署</span>
+      </div>
+    </section>
+
+    <!-- 右：信息与亮点 -->
+    <aside class="card">
+      <div class="grid">
+        <div class="item">
+          <p class="label">我能提供</p>
+          <p class="value">市场/活动执行 · 销售沟通 · 数据整理与洞察（把这行换成你的服务/方向）</p>
+        </div>
+
+        <div class="item">
+          <p class="label">当前在做</p>
+          <p class="value">例如：在 Emmo 做交付讲解与客户沟通；同时做个人项目/作品集（可改）</p>
+        </div>
+
+        <div class="item">
+          <p class="label">快速链接</p>
+          <p class="value">
+            <a class="btn" href="#"
+               onclick="openLink('https://your-portfolio-link.com'); return false;">🧩 作品集</a>
+            <a class="btn" href="#"
+               onclick="openLink('https://calendly.com/your-id'); return false;">📅 预约沟通</a>
+          </p>
+        </div>
+
+        <div class="item">
+          <p class="label">联系方式</p>
+          <p class="value">
+            邮箱：<span id="emailText">yourname@email.com</span><br/>
+            微信：<span id="wechatText">your_wechat_id</span><br/>
+            城市：Toronto, ON
+          </p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const wechat = "your_wechat_id";   // 改成你的微信号
+    const email  = "yourname@email.com"; // 改成你的邮箱
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("wechatText").textContent = wechat;
+    document.getElementById("emailText").textContent = email;
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(wechat);
+        alert("已复制微信号：" + wechat);
+      }catch(e){
+        prompt("复制失败了，你可以手动复制：", wechat);
+      }
+    });
+
+    function openLink(url){
+      window.open(url, "_blank", "noreferrer");
+    }
+  </script>
+</body>
+</html>
